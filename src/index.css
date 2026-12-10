@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Designsystem: font og fargepalett fra Figma */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primærfarger (brand) */
+  --color-brand-red-700: #b01200;
+  --color-brand-orange-600: #f13a15;
+  --color-brand-orange-500: #f65635;
+  --color-brand-coral-300: #fc9783;
+  --color-brand-coral-100: #ffe9e2;
+  --color-brand-coral-50: #fff3f1;
+
+  /* Aksentfarger */
+  --color-accent-purple-800: #5041a1;
+  --color-accent-purple-500: #7075dd;
+  --color-accent-lavender-300: #b0aeff;
+  --color-accent-lavender-200: #cbc9fe;
+  --color-accent-lavender-50: #eff0ff;
+
+  /* Tekstfarger */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #444444;
+  --color-text-muted: #6b6b73;
+  --color-text-subtle: #909194;
+
+  /* Flater og rammer */
+  --color-surface-white: #ffffff;
+  --color-surface-neutral-100: #f5f5f5;
+  --color-border-default: #f0f0f0;
+
+  /* Hjertet */
+  --color-heart-red: #e02437;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+  }
+}
+
+/*
+- Egendefinert glidebryter (input type="range").
+- Ligger i @layer components fordi nettlesere krever egne pseudo-elementer
+- for selve knotten (-webkit-slider-thumb og -moz-range-thumb), og laget
+- sikrer at vanlige Tailwind-klasser fortsatt kan overstyre ved behov.
+ */
+@layer components {
+  .range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: #d1d5db;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Knott i Safari, Chrome og Edge */
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--color-accent-purple-500);
+    border: none;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .range-slider::-webkit-slider-thumb:hover {
+    background: #5768d6;
+    transform: scale(1.08);
+  }
+
+  /* Knott i Firefox */
+  .range-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--color-accent-purple-500);
+    border: none;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .range-slider::-moz-range-thumb:hover {
+    background: #5768d6;
+    transform: scale(1.08);
+  }
+
+  /* Diskré, synlig rullefelt for skrollbare lister (f.eks. leilighetslisten) */
+  .subtle-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent-lavender-300) transparent;
+  }
+
+  .subtle-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .subtle-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+  }
+
+  .subtle-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent-lavender-300);
+    border-radius: 9999px;
+  }
+
+  .subtle-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent-purple-500);
+  }
+}
